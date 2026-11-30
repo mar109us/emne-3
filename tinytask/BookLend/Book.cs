@@ -33,5 +33,4 @@ public class Book {
     public string AsText =>
         IsLoaned
             ? $"{Title} av {Author} – utlånt"
-            : $"{Title} av {Author} – ledig";
-};
+            : $"{Title} av {Author} – ledig"

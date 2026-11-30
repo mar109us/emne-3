@@ -3,6 +3,14 @@
 class Program {
     static void Main(string[] args) {
         string input = Console.ReadLine();
-        Console.WriteLine($"{doReverse(input)}");
+        var text = new ReverseTo(input);
+        var chars = text.Text.Reverse();
+
+        string output = "";
+        foreach (var character in chars) {
+            output += character;
+        }
+        
+        Console.WriteLine(output);
     }
 }
