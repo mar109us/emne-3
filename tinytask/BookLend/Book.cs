@@ -3,18 +3,16 @@ namespace BookLend;
 public class Book {
     private string Title { get; }
     private string Author { get; }
-    public bool IsLoaned { get; private set; }
+    private bool IsLoaned { get; set; }
 
     public Book(string title, string author) {
         Title = title;
         Author = author;
         IsLoaned = false;
-    };
+    }
 
-    public bool Lend()
-    {
-        if (IsLoaned)
-        {
+    public bool Lend() {
+        if (IsLoaned) {
             return false;
         }
 
@@ -23,9 +21,10 @@ public class Book {
     }
 
     public bool BookReturn() {
-        if (!IsLoaned) { 
-            return false; 
+        if (!IsLoaned) {
+            return false;
         }
+
         IsLoaned = false;
         return true;
     }
@@ -33,4 +32,7 @@ public class Book {
     public string AsText =>
         IsLoaned
             ? $"{Title} av {Author} – utlånt"
-            : $"{Title} av {Author} – ledig"
+            : $"{Title} av {Author} – ledig";
+
+
+}
