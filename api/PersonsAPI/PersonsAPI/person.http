@@ -1,10 +1,10 @@
 @host = http://localhost:5081
 
-### En enkel tekst fra C#
-GET {{host}}/hei
-
 ### Hent alle personene
 GET {{host}}/personer
+
+### Er notes lagret
+GET {{host}}/notes
 
 ### Hent én person
 GET {{host}}/personer/1
@@ -19,7 +19,8 @@ Content-Type: application/json
 {
   "firstName": "Ada",
   "lastName": "Lovelace",
-  "email": "yash@mew.com"
+  "email": "yash@mew.com",
+  "note": "NOTEEEE"
 }
 
 ### Mangler etternavn: 400 Bad Request
