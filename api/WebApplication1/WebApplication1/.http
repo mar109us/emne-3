@@ -1,0 +1,4 @@
+@host = http://localhost:5118
+
+### Hent alle personene
+GET {{host}}/text-objects
