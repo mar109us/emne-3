@@ -20,10 +20,10 @@ function apiPost(path, data) {
 }
 
 // Domene-spesifikke API-funksjoner. De kjenner IKKE frontends model.
-function getPeople() {
+function getSquares() {
     return apiGet('/text-objects');
 }
 
-function addPerson(person) {
+function addSquare(person) {
     return apiPost('/text-objects', person);
 }

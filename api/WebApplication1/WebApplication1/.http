@@ -2,3 +2,14 @@
 
 ### Hent alle personene
 GET {{host}}/text-objects
+
+###
+POST {{host}}/text-objects
+Content-Type: application/json
+
+{
+  "index": 1,
+  "text": "Børre",
+  "backColor": "yellow",
+  "foreColor": "black"
+}

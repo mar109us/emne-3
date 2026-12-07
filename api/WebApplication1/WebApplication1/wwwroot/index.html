@@ -101,22 +101,24 @@
             || inputs.text == null
             || inputs.text.trim().length == 0
         ) return;
-        model.textObjects.push({ ...inputs, index });
+        const textObject = { ...inputs, index };
+        model.textObjects.push(textObject);
         model.inputs = {
             foreColor: null,
             backColor: null,
             text: null,
         };
+        addSquare(textObject);
         updateView();
     }
 
     async function init() {
-        const textObjects = await getPeople();
+        const textObjects = await getSquares();
         model = {
             inputs: {
-                foreColor: null,
-                backColor: null,
-                text: null,
+                foreColor: "white",
+                backColor: "black",
+                text: "asd",
             },
             colors: ["black", "white", "gray", "silver", "maroon", "red", "purple", "fushsia", "green", "lime", "olive", "yellow", "navy", "blue", "teal", "aqua"],
             textObjects: textObjects,
