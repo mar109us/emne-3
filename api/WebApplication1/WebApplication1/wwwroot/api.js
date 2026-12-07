@@ -27,7 +27,3 @@ function getPeople() {
 function addPerson(person) {
     return apiPost('/text-objects', person);
 }
-
-async function test() {
-const people = await getPeople();
-console.table(people); }

@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
     <title>Document</title>
     <style>
         .myGrid {
@@ -109,7 +110,8 @@
         updateView();
     }
 
-    function init() {
+    async function init() {
+        const textObjects = await getPeople();
         model = {
             inputs: {
                 foreColor: null,
@@ -117,9 +119,7 @@
                 text: null,
             },
             colors: ["black", "white", "gray", "silver", "maroon", "red", "purple", "fushsia", "green", "lime", "olive", "yellow", "navy", "blue", "teal", "aqua"],
-            textObjects: [
-                { index: 17, text: 'Terje', backColor: 'green', foreColor: 'white' },
-            ]
+            textObjects: textObjects,
         };
         updateView();
     }
