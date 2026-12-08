@@ -13,8 +13,7 @@ var data = new List<TextObject>
     new TextObject { Index = 7, Text = "Arne", BackColor = "red", ForeColor = "black"},
 };
 
-app.MapGet("/text-objects", () =>
-{
+app.MapGet("/text-objects", () => {
     var result = new List<TextObjectDTO>();
     foreach (TextObject dataResult in data)
         result.Add(new TextObjectDTO(dataResult));

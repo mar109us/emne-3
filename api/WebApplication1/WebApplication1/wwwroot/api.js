@@ -1,29 +1,14 @@
-// HTTP-hjelpere: her kan vi senere bytte fetch med f.eks. Axios.
-async function callApi(path, options = {}) {
-    const response = await fetch(path, { cache: 'no-store', ...options });
-    if (!response.ok)
-        throw new Error(`${options.method ?? 'GET'} ${path} ga HTTP ${response.status}`);
-    if (response.status === 204) return null; // POST /personer har ingen body.
-    return await response.json();
+async function apiGet(path) {
+    const response = await axios.get(path)
+    return response.data;
 }
-
-function apiGet(path) {
-    return callApi(path);
+async function apiPost(path, data) {
+    const response = await axios.post(path,data);
+    return response.data;
 }
-
-function apiPost(path, data) {
-    return callApi(path, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-    });
-}
-
-// Domene-spesifikke API-funksjoner. De kjenner IKKE frontends model.
 function getSquares() {
     return apiGet('/text-objects');
 }
-
 function addSquare(person) {
     return apiPost('/text-objects', person);
 }
